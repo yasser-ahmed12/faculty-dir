@@ -13,7 +13,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
     return f ? `<img src="${f}" alt="">` : `<i class="bi ${side === 'left' ? 'bi-cpu' : 'bi-bank2'}"></i>`;
   };
   const url = cfg.demoUrl || cfg.githubUrl;
-  const qr = url ? `<div class="qr" style="margin-bottom:10px"><img src="${await QRCode.toDataURL(url, { margin: 1, width: 300, color: { dark: '#0f1e2e' } })}" alt=""><div class="lbl">SCAN FOR ${cfg.demoUrl ? 'DEMO' : 'SOURCE CODE'}<small>${esc(url)}</small></div></div>` : '';
+  const qr = url ? `<div class="qr" style="margin-bottom:6px"><img src="${await QRCode.toDataURL(url, { margin: 1, width: 300, color: { dark: '#0f1e2e' } })}" alt=""><div class="lbl">SCAN FOR ${cfg.demoUrl ? 'DEMO' : 'SOURCE CODE'}<small>${esc(url)}</small></div></div>` : '';
   const iconDir = path.join(__dirname, '..', 'app', 'node_modules', 'bootstrap-icons', 'font');
   const woff2 = fs.readFileSync(path.join(iconDir, 'fonts', 'bootstrap-icons.woff2')).toString('base64');
   const iconCss = fs.readFileSync(path.join(iconDir, 'bootstrap-icons.min.css'), 'utf8')
