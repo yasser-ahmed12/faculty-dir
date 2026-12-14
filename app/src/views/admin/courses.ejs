@@ -1,0 +1,20 @@
+<%- include('../partials/admin-start') %>
+<h1 class="h3 mb-3">Courses</h1>
+<div class="row g-4">
+  <div class="col-xl-4">
+    <form class="table-card p-3" method="post" action="/admin/courses" novalidate>
+      <h2 class="h6 fw-bold" style="font-family:inherit"><i class="bi bi-journal-plus me-1 text-teal"></i>Add course</h2>
+      <div class="mb-2"><label class="form-label small" for="cc">Course code *</label><input class="form-control <%= errors.courseCode ? 'is-invalid' : '' %>" id="cc" name="courseCode" value="<%= values.courseCode || '' %>" placeholder="CS101"><div class="invalid-feedback"><%= errors.courseCode %></div></div>
+      <div class="mb-2"><label class="form-label small" for="cn">Course name *</label><input class="form-control <%= errors.courseName ? 'is-invalid' : '' %>" id="cn" name="courseName" value="<%= values.courseName || '' %>"><div class="invalid-feedback"><%= errors.courseName %></div></div>
+      <div class="mb-3"><label class="form-label small" for="ch">Credit hours *</label><input type="number" min="1" max="6" class="form-control <%= errors.creditHours ? 'is-invalid' : '' %>" id="ch" name="creditHours" value="<%= values.creditHours || 3 %>"><div class="invalid-feedback"><%= errors.creditHours %></div></div>
+      <button class="btn btn-primary w-100" type="submit">Add course</button>
+    </form>
+  </div>
+  <div class="col-xl-8">
+    <div class="table-card"><div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>Code</th><th>Name</th><th class="text-center">Credits</th><th class="text-center">Taught by</th></tr></thead>
+      <tbody><% courses.forEach(c => { %><tr><td class="fw-semibold"><%= c.courseCode %></td><td><%= c.courseName %></td><td class="text-center"><%= c.creditHours %></td><td class="text-center"><span class="tag"><%= c.facultyCount %></span></td></tr><% }) %></tbody>
+    </table></div></div>
+  </div>
+</div>
+<%- include('../partials/admin-end') %>

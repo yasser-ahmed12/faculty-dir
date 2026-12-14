@@ -1,0 +1,50 @@
+<%- include('../partials/admin-start') %>
+<% const v = values || {}; const err = k => errors[k] ? 'is-invalid' : '';
+   const action = mode === 'edit' ? `/admin/faculty/${faculty.facultyId}` : '/admin/faculty'; %>
+<nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/admin/faculty">Manage faculty</a></li><li class="breadcrumb-item active"><%= mode === 'edit' ? 'Edit' : 'Add' %></li></ol></nav>
+<h1 class="h3 mb-3"><%= mode === 'edit' ? 'Edit faculty details' : 'Add a new faculty member' %></h1>
+<% if (Object.keys(errors).length) { %><div class="alert alert-danger" role="alert" data-testid="form-errors"><i class="bi bi-exclamation-triangle me-1"></i>Please fix the highlighted fields.</div><% } %>
+<form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate class="table-card p-3 p-md-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <h2 class="h6 text-uppercase text-muted fw-bold" style="font-family:inherit;letter-spacing:.06em">Personal details</h2>
+      <div class="row g-3">
+        <div class="col-md-7"><label class="form-label" for="name">Full name *</label><input class="form-control <%= err('name') %>" id="name" name="name" value="<%= v.name || '' %>" placeholder="Dr. Jane Doe" required><div class="invalid-feedback"><%= errors.name %></div></div>
+        <div class="col-md-5"><label class="form-label" for="designation">Designation *</label>
+          <select class="form-select <%= err('designation') %>" id="designation" name="designation" required>
+            <option value="">Select…</option>
+            <% ['Professor','Associate Professor','Assistant Professor','Lecturer','Teaching Assistant'].forEach(d => { %><option <%= v.designation === d ? 'selected' : '' %>><%= d %></option><% }) %>
+          </select><div class="invalid-feedback"><%= errors.designation %></div></div>
+        <div class="col-12"><label class="form-label" for="email">Email *</label><input type="email" class="form-control <%= err('email') %>" id="email" name="email" value="<%= v.email || '' %>" placeholder="name@university.edu.eg" required><div class="invalid-feedback"><%= errors.email %></div></div>
+        <div class="col-12"><label class="form-label" for="departmentId">University / Department *</label>
+          <select class="form-select <%= err('departmentId') %>" id="departmentId" name="departmentId" required>
+            <option value="">Select department…</option>
+            <% universities.forEach(u => { %><optgroup label="<%= u.name %>"><% departments.filter(d => d.universityId === u.universityId).forEach(d => { %><option value="<%= d.departmentId %>" <%= d.departmentId === Number(v.departmentId) ? 'selected' : '' %>><%= d.name %></option><% }) %></optgroup><% }) %>
+          </select><div class="invalid-feedback"><%= errors.departmentId %></div></div>
+      </div>
+      <h2 class="h6 text-uppercase text-muted fw-bold mt-4" style="font-family:inherit;letter-spacing:.06em">Academic profile</h2>
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label" for="areaOfExpertise">Area of expertise *</label><input class="form-control <%= err('areaOfExpertise') %>" id="areaOfExpertise" name="areaOfExpertise" value="<%= v.areaOfExpertise || '' %>" placeholder="Machine Learning, Computer Vision" required><div class="form-text">Separate topics with commas.</div><div class="invalid-feedback"><%= errors.areaOfExpertise %></div></div>
+        <div class="col-12"><label class="form-label" for="professionalInterest">Professional interest</label><textarea class="form-control" id="professionalInterest" name="professionalInterest" rows="2" placeholder="Current research or professional focus"><%= v.professionalInterest || '' %></textarea></div>
+        <div class="col-12"><label class="form-label">Courses taught</label>
+          <div class="border rounded p-2" style="max-height:220px;overflow:auto"><div class="row row-cols-1 row-cols-md-2 g-1">
+            <% courses.forEach(c => { %><div class="col"><div class="form-check"><input class="form-check-input" type="checkbox" name="courseIds" value="<%= c.courseId %>" id="c<%= c.courseId %>" <%= (v.courseIds || []).includes(c.courseId) ? 'checked' : '' %>><label class="form-check-label small" for="c<%= c.courseId %>"><strong><%= c.courseCode %></strong> <%= c.courseName %></label></div></div><% }) %>
+          </div></div></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <h2 class="h6 text-uppercase text-muted fw-bold" style="font-family:inherit;letter-spacing:.06em">Photo</h2>
+      <div class="text-center border rounded p-3 bg-light">
+        <% if (v.photo) { %><img src="<%= v.photo %>" alt="Current photo" class="avatar avatar-lg mb-3"><% } %>
+        <label class="form-label d-block small text-muted" for="photo">JPG, PNG or WEBP, up to 2 MB</label>
+        <input class="form-control" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
+      </div>
+    </div>
+  </div>
+  <hr class="my-4">
+  <div class="d-flex justify-content-end gap-2">
+    <a href="/admin/faculty" class="btn btn-light">Cancel</a>
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-1"></i><%= mode === 'edit' ? 'Save changes' : 'Save faculty member' %></button>
+  </div>
+</form>
+<%- include('../partials/admin-end') %>

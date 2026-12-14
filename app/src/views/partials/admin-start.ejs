@@ -1,0 +1,24 @@
+<%- include('head') %>
+<% const links = [['/admin/faculty','bi-people','Manage Faculty'],['/admin/faculty/new','bi-person-plus','Add Faculty'],['/admin/universities','bi-bank','Universities & Depts'],['/admin/courses','bi-journal-bookmark','Courses']];
+   const isActive = h => currentPath.replace(/\/$/, '') === h; %>
+<nav class="navbar fsd-nav navbar-dark">
+  <div class="container-fluid">
+    <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMenu" aria-controls="adminMenu" aria-label="Open admin menu"><i class="bi bi-list"></i></button>
+    <a class="navbar-brand d-flex align-items-center me-auto" href="/admin/faculty"><span class="brand-mark">F</span><span>Admin<span class="d-none d-sm-inline"> · FacultyFinder</span></span></a>
+    <a href="/" class="btn btn-sm btn-outline-light me-2" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span class="d-none d-md-inline ms-1">Public site</span></a>
+    <form action="/admin/logout" method="post" class="d-inline">
+      <button class="btn btn-sm btn-accent" type="submit" data-testid="logout"><i class="bi bi-box-arrow-right"></i><span class="d-none d-md-inline ms-1">Logout (<%= admin.username %>)</span></button>
+    </form>
+  </div>
+</nav>
+<div class="offcanvas offcanvas-start text-white admin-offcanvas" tabindex="-1" id="adminMenu" aria-labelledby="adminMenuLabel">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h5 text-white" id="adminMenuLabel">Menu</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body admin-nav"><nav class="nav flex-column"><% links.forEach(([h,i,l]) => { %><a class="nav-link <%= isActive(h) ? 'active' : '' %>" href="<%= h %>"><i class="bi <%= i %>"></i><%= l %></a><% }) %></nav></div>
+</div>
+<div class="admin-shell">
+  <aside class="admin-side admin-nav p-3">
+    <div class="small text-uppercase text-white-50 fw-semibold mb-2 px-2" style="letter-spacing:.1em">Administration</div>
+    <nav class="nav flex-column"><% links.forEach(([h,i,l]) => { %><a class="nav-link <%= isActive(h) ? 'active' : '' %>" href="<%= h %>"><i class="bi <%= i %>"></i><%= l %></a><% }) %></nav>
+  </aside>
+  <main class="admin-main">
+    <%- include('flash') %>

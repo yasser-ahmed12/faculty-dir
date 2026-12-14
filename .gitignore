@@ -1,0 +1,5 @@
+node_modules/
+app/data/
+app/public/uploads/
+*.log
+tools/node_modules/

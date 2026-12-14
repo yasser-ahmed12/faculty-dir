@@ -1,0 +1,11 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+<main class="container py-5">
+  <div class="empty-state my-5">
+    <i class="bi bi-compass"></i>
+    <h1 class="h3 mt-3"><%= code %> — <%= title %></h1>
+    <p class="text-muted"><%= message %></p>
+    <a href="/faculty" class="btn btn-primary">Back to the directory</a>
+  </div>
+</main>
+<%- include('partials/footer') %>

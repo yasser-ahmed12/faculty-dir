@@ -1,0 +1,72 @@
+﻿Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Story Points,Sprint,Labels,Status
+1,,Epic,Requirements & design documentation,"SRS, UML diagrams, ERD, architecture",High,,Sprint 1,docs,Done
+2,1,Task,Write SRS v1 (IEEE template),Write SRS v1 (IEEE template),Medium,5,Sprint 1,docs,Done
+3,1,Task,Use-case diagram and detailed descriptions,Use-case diagram and detailed descriptions,Medium,3,Sprint 1,docs,Done
+4,1,Task,Activity diagrams,Activity diagrams,Medium,3,Sprint 1,docs,Done
+5,1,Task,ERD and table specification,ERD and table specification,Medium,3,Sprint 1,docs,Done
+6,1,Task,Domain class diagram,Domain class diagram,Medium,2,Sprint 1,docs,Done
+7,1,Task,SSDs and sequence diagrams,SSDs and sequence diagrams,Medium,5,Sprint 4,docs,Done
+8,1,Task,System architecture + MVC implementation class diagram,System architecture + MVC implementation class diagram,Medium,3,Sprint 4,docs,Done
+9,1,Task,Object and communication diagrams,Object and communication diagrams,Medium,3,Sprint 4,docs,Done
+10,1,Task,Update SRS v2 to match delivered system,Update SRS v2 to match delivered system,Medium,3,Sprint 4,docs,Done
+11,,Epic,M1 Admin Authentication,"Admin logs in with username and password, admin pages are blocked without login, admin logs out.",High,,Sprint 2,module,Done
+12,11,Story,FR-1.1: As a user I can allow the Admin to log in using a valid username and password.,"The system shall allow the Admin to log in using a valid username and password.
+Acceptance: TC-01, TC-02",High,5,Sprint 2,requirement,Done
+13,12,Sub-task,"Tests TC-01, TC-02",Automated + manual test cases,Medium,,Sprint 2,testing,Done
+14,11,Story,FR-1.2: As a user I can block access to all admin pages for any unauthenticated request.,"The system shall block access to all admin pages for any unauthenticated request.
+Acceptance: TC-03",High,5,Sprint 2,requirement,Done
+15,14,Sub-task,Tests TC-03,Automated + manual test cases,Medium,,Sprint 2,testing,Done
+16,11,Story,FR-1.3: As a user I can allow the Admin to log out and end the session.,"The system shall allow the Admin to log out and end the session.
+Acceptance: TC-04",High,5,Sprint 2,requirement,Done
+17,16,Sub-task,Tests TC-04,Automated + manual test cases,Medium,,Sprint 2,testing,Done
+18,,Epic,M2 Add Faculty,"Admin adds universities, departments, courses and faculty members. Required fields and duplicates are checked.",High,,Sprint 3,module,Done
+19,18,Story,FR-2.1: As a user I can add universities and their departments to the directory.,"The Admin shall be able to add universities and their departments to the directory.
+Acceptance: TC-05, TC-06",High,5,Sprint 3,requirement,Done
+20,19,Sub-task,"Tests TC-05, TC-06",Automated + manual test cases,Medium,,Sprint 3,testing,Done
+21,18,Story,"FR-2.2: As a user I can register a new faculty member with name, email, designation, university, department, courses taught, are","The Admin shall be able to register a new faculty member with name, email, designation, university, department, courses taught, area of expertise, professional interest, and photo.
+Acceptance: TC-07, TC-08",High,5,Sprint 3,requirement,Done
+22,21,Sub-task,"Tests TC-07, TC-08",Automated + manual test cases,Medium,,Sprint 3,testing,Done
+23,18,Story,FR-2.3: As a user I can validate required fields and reject duplicate faculty records before saving.,"The system shall validate required fields and reject duplicate faculty records before saving.
+Acceptance: TC-09, TC-10",High,5,Sprint 3,requirement,Done
+24,23,Sub-task,"Tests TC-09, TC-10",Automated + manual test cases,Medium,,Sprint 3,testing,Done
+25,,Epic,M3 Manage Faculty,"Admin views all faculty, updates details and deletes a record after confirmation.",High,,Sprint 3,module,Done
+26,25,Story,FR-3.1: As a user I can view a list of all registered faculty members.,"The Admin shall be able to view a list of all registered faculty members.
+Acceptance: TC-11",High,5,Sprint 3,requirement,Done
+27,26,Sub-task,Tests TC-11,Automated + manual test cases,Medium,,Sprint 3,testing,Done
+28,25,Story,FR-3.2: As a user I can update any faculty member’s details.,"The Admin shall be able to update any faculty member’s details.
+Acceptance: TC-12",High,5,Sprint 3,requirement,Done
+29,28,Sub-task,Tests TC-12,Automated + manual test cases,Medium,,Sprint 3,testing,Done
+30,25,Story,FR-3.3: As a user I can delete a faculty record after a confirmation prompt.,"The Admin shall be able to delete a faculty record after a confirmation prompt.
+Acceptance: TC-13",High,5,Sprint 3,requirement,Done
+31,30,Sub-task,Tests TC-13,Automated + manual test cases,Medium,,Sprint 3,testing,Done
+32,25,Story,FR-3.4: All changes made by the Admin shall appear in the public directory immediately.,"All changes made by the Admin shall appear in the public directory immediately.
+Acceptance: TC-14",Medium,3,Sprint 3,requirement,Done
+33,32,Sub-task,Tests TC-14,Automated + manual test cases,Medium,,Sprint 3,testing,Done
+34,,Epic,M4 Faculty List,"Users open the directory without login, choose a university and see its faculty.",High,,Sprint 2,module,Done
+35,34,Story,FR-4.1: As a user I can allow users to access the directory without registration or login.,"The system shall allow users to access the directory without registration or login.
+Acceptance: TC-15",High,5,Sprint 2,requirement,Done
+36,35,Sub-task,Tests TC-15,Automated + manual test cases,Medium,,Sprint 2,testing,Done
+37,34,Story,FR-4.2: Users shall be able to select a university and view its faculty list.,"Users shall be able to select a university and view its faculty list.
+Acceptance: TC-16",High,5,Sprint 2,requirement,Done
+38,37,Sub-task,Tests TC-16,Automated + manual test cases,Medium,,Sprint 2,testing,Done
+39,,Epic,M5 Refine / Search By,"Search by Name, Department, Courses Taught, Area of Expertise or Professional Interest; combine filters.",High,,Sprint 4,module,Done
+40,39,Story,"FR-5.1: Users shall be able to search faculty by Name, Department, Courses Taught, Area of Expertise, or Professional Interest.","Users shall be able to search faculty by Name, Department, Courses Taught, Area of Expertise, or Professional Interest.
+Acceptance: TC-18 – TC-22",High,5,Sprint 4,requirement,Done
+41,40,Sub-task,Tests TC-18 – TC-22,Automated + manual test cases,Medium,,Sprint 4,testing,Done
+42,39,Story,FR-5.2: Users shall be able to combine filters and refine results across one or all universities.,"Users shall be able to combine filters and refine results across one or all universities.
+Acceptance: TC-23",Medium,3,Sprint 4,requirement,Done
+43,42,Sub-task,Tests TC-23,Automated + manual test cases,Medium,,Sprint 4,testing,Done
+44,39,Story,FR-5.3: As a user I can display a clear “No faculty found” message when a search returns no results.,"The system shall display a clear “No faculty found” message when a search returns no results.
+Acceptance: TC-24",Medium,3,Sprint 4,requirement,Done
+45,44,Sub-task,Tests TC-24,Automated + manual test cases,Medium,,Sprint 4,testing,Done
+46,,Epic,M6 Faculty Profile,"Shows name, designation, department, university, email, courses, expertise and interest.",High,,Sprint 2,module,Done
+47,46,Story,"FR-4.3: Users shall be able to open a faculty profile showing name, department, courses, area of expertise, and professional int","Users shall be able to open a faculty profile showing name, department, courses, area of expertise, and professional interest.
+Acceptance: TC-17",High,5,Sprint 2,requirement,Done
+48,47,Sub-task,Tests TC-17,Automated + manual test cases,Medium,,Sprint 2,testing,Done
+49,,Epic,"Quality, UI and delivery","Responsive UI, test execution, poster",Medium,,Sprint 4,delivery,Done
+50,49,Task,"Project setup: Express MVC skeleton, Git repo","Project setup: Express MVC skeleton, Git repo",Medium,2,Sprint 2,delivery,Done
+51,49,Task,Bootstrap theme and responsive layouts,Bootstrap theme and responsive layouts,Medium,5,Sprint 4,delivery,Done
+52,49,Task,"Apply design patterns (MVC, Singleton, Repository)","Apply design patterns (MVC, Singleton, Repository)",Medium,3,Sprint 4,delivery,Done
+53,49,Task,Execute test cases manually and record video,Execute test cases manually and record video,Medium,3,Sprint 4,delivery,Done
+54,49,Task,Project poster,Project poster,Medium,3,Sprint 4,delivery,Done
+55,49,Task,Discussion / presentation preparation,Discussion / presentation preparation,Medium,2,Sprint 4,delivery,Done

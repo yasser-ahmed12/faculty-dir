@@ -1,0 +1,68 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+      <h1 class="h2 mb-1">Faculty members</h1>
+      <p class="text-muted mb-0" data-testid="result-count">
+        <%= results.length %> faculty member<%= results.length === 1 ? '' : 's' %>
+        <% if (criteria.keyword) { %> matching “<strong><%= criteria.keyword %></strong>” in <%= filters.find(f => f.key === criteria.filter).label %><% } %>
+      </p>
+    </div>
+    <% if (criteria.keyword || criteria.universityId || criteria.departmentId) { %>
+      <a href="/faculty" class="btn btn-sm btn-outline-secondary"><i class="bi bi-x-circle me-1"></i>Clear all filters</a>
+    <% } %>
+  </div>
+
+  <div class="row g-4">
+    <aside class="col-lg-3">
+      <button class="btn btn-outline-primary w-100 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel"><i class="bi bi-funnel me-1"></i>Refine / Search by</button>
+      <div class="collapse d-lg-block" id="filterPanel">
+      <form class="filter-box" method="get" action="/faculty" aria-label="Refine search">
+        <h2 class="h6 fw-bold mb-3" style="font-family:inherit"><i class="bi bi-funnel me-1 text-teal"></i>Refine / Search by</h2>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="university">University</label>
+          <select class="form-select" id="university" name="university">
+            <option value="">All universities</option>
+            <% universities.forEach(u => { %><option value="<%= u.universityId %>" <%= u.universityId === criteria.universityId ? 'selected' : '' %>><%= u.name %></option><% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="department">Department</label>
+          <select class="form-select" id="department" name="department">
+            <option value="">All departments</option>
+            <% universities.forEach(u => { %><optgroup label="<%= u.name %>"><% departments.filter(d => d.universityId === u.universityId).forEach(d => { %><option value="<%= d.departmentId %>" <%= d.departmentId === criteria.departmentId ? 'selected' : '' %>><%= d.name %></option><% }) %></optgroup><% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="filter">Search by</label>
+          <select class="form-select" id="filter" name="filter">
+            <% filters.forEach(f => { %><option value="<%= f.key %>" <%= f.key === criteria.filter ? 'selected' : '' %>><%= f.label %></option><% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="q">Keyword</label>
+          <input class="form-control" id="q" name="q" value="<%= criteria.keyword %>" placeholder="Type a keyword…" maxlength="100">
+        </div>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-search me-1"></i>Apply</button>
+      </form>
+      </div>
+    </aside>
+
+    <section class="col-lg-9" aria-live="polite">
+      <% if (results.length === 0) { %>
+        <div class="empty-state" data-testid="no-results">
+          <i class="bi bi-person-x"></i>
+          <h2 class="h4 mt-3">No faculty found</h2>
+          <p class="text-muted mb-3">Nobody matches these filters. Try a different keyword, switch “Search by”, or search all universities.</p>
+          <a href="/faculty" class="btn btn-outline-primary">Show all faculty</a>
+        </div>
+      <% } else { %>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+          <% results.forEach(f => { %><%- include('../partials/faculty-card', { f }) %><% }) %>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main>
+  <header class="profile-head">
+    <div class="container">
+      <a href="/faculty" class="text-white-50 text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to faculty list</a>
+    </div>
+  </header>
+  <div class="container profile-body">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="fsd-card p-4 text-center">
+          <%- include('../partials/avatar', { f: faculty, size: 'avatar-lg' }) %>
+          <h1 class="h3 mt-3 mb-1" data-testid="profile-name"><%= faculty.name %></h1>
+          <div class="text-muted"><%= faculty.designation %></div>
+          <div class="mt-3"><a class="btn btn-primary btn-sm" href="mailto:<%= faculty.email %>"><i class="bi bi-envelope me-1"></i>Email</a></div>
+          <hr>
+          <div class="text-start">
+            <div class="info-row"><i class="bi bi-building"></i><div><small>University</small><a class="text-decoration-none" href="/faculty?university=<%= faculty.universityId %>"><%= faculty.universityName %></a></div></div>
+            <div class="info-row"><i class="bi bi-diagram-3"></i><div><small>Department</small><a class="text-decoration-none" href="/faculty?university=<%= faculty.universityId %>&department=<%= faculty.departmentId %>"><%= faculty.departmentName %></a></div></div>
+            <div class="info-row"><i class="bi bi-envelope"></i><div><small>Email</small><span class="text-break"><%= faculty.email %></span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="fsd-card p-4 mb-4">
+          <h2 class="h5"><i class="bi bi-lightbulb text-teal me-2"></i>Area of expertise</h2>
+          <div><% faculty.expertiseTags.forEach(t => { %><a href="/faculty?filter=expertise&q=<%= encodeURIComponent(t) %>" class="tag text-decoration-none"><%= t %></a><% }) %></div>
+          <h2 class="h5 mt-4"><i class="bi bi-stars text-teal me-2"></i>Professional interest</h2>
+          <p class="mb-0"><%= faculty.professionalInterest || 'Not provided.' %></p>
+        </div>
+        <div class="fsd-card p-4 mb-4">
+          <h2 class="h5 mb-3"><i class="bi bi-journal-bookmark text-teal me-2"></i>Courses taught</h2>
+          <% if (faculty.courses.length) { %>
+            <ul class="list-group list-group-flush">
+              <% faculty.courses.forEach(c => { %>
+                <li class="list-group-item px-0 d-flex justify-content-between"><span><strong><%= c.courseCode %></strong> — <%= c.courseName %></span><span class="text-muted small"><%= c.creditHours %> credit hrs</span></li>
+              <% }) %>
+            </ul>
+          <% } else { %><p class="text-muted mb-0">No courses listed.</p><% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

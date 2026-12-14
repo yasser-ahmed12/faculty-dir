@@ -1,0 +1,1 @@
+<% if (f.photo) { %><img src="<%= f.photo %>" alt="Photo of <%= f.name %>" class="avatar <%= locals.size || '' %>"><% } else { %><span class="avatar <%= locals.size || '' %>" aria-hidden="true"><%= f.initials %></span><% } %>

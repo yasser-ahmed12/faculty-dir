@@ -1,0 +1,34 @@
+<%- include('../partials/admin-start') %>
+<h1 class="h3 mb-3">Universities &amp; departments</h1>
+<div class="row g-4">
+  <div class="col-xl-4">
+    <form class="table-card p-3 mb-4" method="post" action="/admin/universities" novalidate>
+      <h2 class="h6 fw-bold" style="font-family:inherit"><i class="bi bi-bank me-1 text-teal"></i>Add university</h2>
+      <div class="mb-2"><label class="form-label small" for="uName">Name *</label><input class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="uName" name="name" value="<%= values.name || '' %>"><div class="invalid-feedback"><%= errors.name %></div></div>
+      <div class="mb-2"><label class="form-label small" for="uLoc">Location *</label><input class="form-control <%= errors.location ? 'is-invalid' : '' %>" id="uLoc" name="location" value="<%= values.location || '' %>"><div class="invalid-feedback"><%= errors.location %></div></div>
+      <div class="mb-3"><label class="form-label small" for="uWeb">Website</label><input class="form-control <%= errors.website ? 'is-invalid' : '' %>" id="uWeb" name="website" value="<%= values.website || '' %>" placeholder="https://"><div class="invalid-feedback"><%= errors.website %></div></div>
+      <button class="btn btn-primary w-100" type="submit">Add university</button>
+    </form>
+    <form class="table-card p-3" method="post" action="/admin/departments" novalidate>
+      <h2 class="h6 fw-bold" style="font-family:inherit"><i class="bi bi-diagram-3 me-1 text-teal"></i>Add department</h2>
+      <div class="mb-2"><label class="form-label small" for="dUni">University *</label><select class="form-select <%= errors.universityId ? 'is-invalid' : '' %>" id="dUni" name="universityId"><option value="">Select…</option><% universities.forEach(u => { %><option value="<%= u.universityId %>" <%= u.universityId === Number(values.universityId) ? 'selected' : '' %>><%= u.name %></option><% }) %></select><div class="invalid-feedback"><%= errors.universityId %></div></div>
+      <div class="mb-3"><label class="form-label small" for="dName">Department name *</label><input class="form-control <%= errors.deptName ? 'is-invalid' : '' %>" id="dName" name="name" value="<%= values.deptName || '' %>"><div class="invalid-feedback"><%= errors.deptName %></div></div>
+      <button class="btn btn-primary w-100" type="submit">Add department</button>
+    </form>
+  </div>
+  <div class="col-xl-8">
+    <% universities.forEach(u => { %>
+      <div class="table-card mb-3">
+        <div class="p-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom">
+          <div><h2 class="h6 fw-bold mb-0" style="font-family:inherit"><%= u.name %></h2><div class="small text-muted"><i class="bi bi-geo-alt"></i> <%= u.location %><% if (u.website) { %> · <a href="<%= u.website %>" target="_blank" rel="noopener"><%= u.website.replace(/^https?:\/\//, '') %></a><% } %></div></div>
+          <div class="d-flex align-items-center gap-2"><span class="tag"><%= u.facultyCount %> faculty</span></div>
+        </div>
+        <ul class="list-group list-group-flush">
+          <% const ds = departments.filter(d => d.universityId === u.universityId); if (!ds.length) { %><li class="list-group-item text-muted small">No departments yet.</li><% } %>
+          <% ds.forEach(d => { %><li class="list-group-item d-flex justify-content-between align-items-center"><span><%= d.name %> <span class="text-muted small">· <%= d.facultyCount %> faculty</span></span></li><% }) %>
+        </ul>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/admin-end') %>

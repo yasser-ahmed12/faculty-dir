@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#fff;color:#0f1e2e}
+#arch{width:1180px;padding:28px;box-sizing:border-box;background:#fff}
+h1{font:700 26px Georgia,serif;margin:0 0 4px}
+.sub{color:#5a6b77;margin:0 0 22px;font-size:15px}
+.row{display:flex;gap:18px;align-items:stretch}
+.tier{flex:1;border:2px solid #0d7d73;border-radius:14px;padding:14px 16px;background:#f6faf9;position:relative}
+.tier h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#0d7d73;display:flex;justify-content:space-between}
+.tier h2 span{color:#8a5a0f;background:#fdf0db;border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.04em}
+.boxes{display:flex;gap:10px;flex-wrap:wrap}
+.b{flex:1;min-width:150px;background:#fff;border:1.5px solid #9fc9c3;border-radius:10px;padding:9px 11px;font-size:14px}
+.b b{display:block;font-size:14.5px;margin-bottom:2px}
+.b small{color:#5a6b77;font-size:12.5px;line-height:1.35;display:block}
+.arrow{display:flex;justify-content:center;gap:120px;color:#3b5160;font-size:13px;margin:4px 0}
+.arrow div{display:flex;align-items:center;gap:8px}
+.arrow i{font-style:normal;font-size:24px;line-height:1}
+.dark{background:#0f1e2e;border-color:#0f1e2e}.dark h2{color:#f2a93b}.dark .b{background:#18304a;border-color:#2c4c66;color:#fff}.dark .b small{color:#b7c7d3}
+.db{background:#fffaf1;border-color:#d48a1d}.db h2{color:#8a5a0f}
+.side{width:230px;flex:none;border:2px dashed #d48a1d;border-radius:14px;padding:14px;background:#fffaf1;font-size:13.5px}
+.side h2{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#8a5a0f}
+.side li{margin-bottom:6px}.side ul{padding-left:18px;margin:0}
+</style></head><body><div id="arch">
+<h1>System Architecture — Layered MVC</h1>
+<p class="sub">Online Faculty Staff Directory · Node.js 22 + Express 5 · EJS + Bootstrap 5 · SQLite</p>
+<div class="row"><div style="flex:1">
+ <div class="tier dark"><h2>Client tier <span>any device</span></h2><div class="boxes">
+  <div class="b"><b>Desktop browser</b><small>Visitor &amp; Admin</small></div>
+  <div class="b"><b>Mobile / tablet browser</b><small>responsive Bootstrap grid</small></div></div></div>
+ <div class="arrow"><div><i>↓</i>HTTP(S) request</div><div><i>↑</i>HTML page</div></div>
+ <div class="tier"><h2>Presentation layer <span>View</span></h2><div class="boxes">
+  <div class="b"><b>EJS templates</b><small>home · list · profile · login · manage faculty · faculty form · universities · courses</small></div>
+  <div class="b"><b>Bootstrap 5 + Icons</b><small>cards, forms, tables, responsive menu</small></div></div></div>
+ <div class="arrow"><div><i>↕</i>render(view, model)</div></div>
+ <div class="tier"><h2>Application layer <span>Controller</span></h2><div class="boxes">
+  <div class="b"><b>Routers</b><small>public: / · /faculty<br>admin: /admin/*</small></div>
+  <div class="b"><b>Middleware</b><small>session · requireAdmin · photo upload</small></div>
+  <div class="b"><b>Controllers</b><small>Directory · Auth · AdminFaculty · AdminCatalog</small></div></div></div>
+ <div class="arrow"><div><i>↓</i>calls</div></div>
+ <div class="tier"><h2>Business layer <span>Model</span></h2><div class="boxes">
+  <div class="b"><b>Domain entities</b><small>University · Department · Faculty · Course · Admin</small></div>
+  <div class="b"><b>Search</b><small>Name, Department, Course, Expertise, Interest</small></div>
+  <div class="b"><b>Validators</b><small>required fields, email, duplicates</small></div></div></div>
+ <div class="arrow"><div><i>↓</i>calls</div></div>
+ <div class="tier"><h2>Data access layer <span>Repository</span></h2><div class="boxes">
+  <div class="b"><b>FacultyRepository</b></div><div class="b"><b>UniversityRepository</b></div>
+  <div class="b"><b>CourseRepository</b></div><div class="b"><b>AdminRepository</b></div></div></div>
+ <div class="arrow"><div><i>↓</i>parameterised SQL</div></div>
+ <div class="tier db"><h2>Data tier</h2><div class="boxes">
+  <div class="b"><b>SQLite database</b><small>universities · departments · faculty · courses · faculty_courses · admins — one Singleton connection</small></div>
+  <div class="b"><b>public/uploads</b><small>faculty photos</small></div></div></div>
+</div>
+<div class="side"><h2>Patterns applied</h2><ul>
+ <li><b>Layered architecture</b> — each layer talks only to the one below</li>
+ <li><b>MVC</b> — Views, Controllers, Models</li>
+ <li><b>Repository</b> — all SQL in repositories</li>
+ <li><b>Singleton</b> — Database connection</li>
+</ul>
+ <h2 style="margin-top:16px">Security</h2><ul>
+ <li>bcrypt password hashes</li><li>RBAC: public read-only, admin CRUD</li><li>parameterised queries</li></ul></div>
+</div></div></body></html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Poster — Online Faculty Staff Directory</title>
+<style>{{ICON_CSS}}</style>
+<style>
+  :root { --ink:#0f1e2e; --teal:#0d7d73; --teal-d:#08584f; --soft:#e3f3f1; --amber:#f2a93b; --paper:#f4f8f7; --line:#cfe0dc; --text:#22313f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: var(--text); background: #fff; }
+  .poster { width: 1300px; height: 1838px; position: relative; overflow: hidden; padding: 30px 34px 26px;
+    background:
+      radial-gradient(900px 420px at 100% 0%, rgba(242,169,59,.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(13,125,115,.14), transparent 60%),
+      linear-gradient(180deg, #eef6f4 0%, #f7faf9 40%, #eaf3f1 100%); }
+  .poster::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image: radial-gradient(rgba(13,125,115,.18) 1px, transparent 1.2px); background-size: 18px 18px; }
+  .z { position: relative; }
+
+  /* header */
+  .head { display: grid; grid-template-columns: 170px 1fr 170px; align-items: center; gap: 10px; }
+  .inst { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--teal-d); line-height: 1.25; }
+  .inst .slot { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); overflow: hidden; }
+  .inst .slot img { width: 100%; height: 100%; object-fit: contain; }
+  .inst .slot:has(img) { width: 190px; height: 92px; border-radius: 16px; padding: 8px 10px; }
+  .inst .slot i { font-size: 40px; color: var(--teal); }
+  .brand { text-align: center; }
+  .logo { display: inline-flex; align-items: center; gap: 14px; }
+  .mark { width: 74px; height: 74px; border-radius: 18px; background: var(--amber); display: grid; place-items: center; font: 700 48px Georgia, serif; color: var(--ink); box-shadow: 0 8px 18px rgba(242,169,59,.35); position: relative; }
+  .mark i { position: absolute; right: -10px; bottom: -10px; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 17px; display: grid; place-items: center; border: 3px solid #fff; }
+  .logo h1 { margin: 0; font: 700 50px/1 Georgia, serif; color: var(--ink); letter-spacing: -.02em; text-align: left; }
+  .logo h1 span { color: var(--teal); }
+  .logo small { display: block; font: 600 13px "Segoe UI", sans-serif; letter-spacing: .22em; color: var(--teal-d); text-transform: uppercase; margin-top: 6px; }
+  .tagline { margin: 12px auto 0; max-width: 690px; border: 2px solid var(--teal); border-radius: 12px; background: rgba(255,255,255,.85); padding: 8px 16px; font-size: 14.5px; font-weight: 600; color: var(--teal-d); line-height: 1.35; }
+
+  /* cards */
+  .grid { display: grid; gap: 16px; margin-top: 18px; }
+  .card { background: rgba(255,255,255,.93); border: 2px solid var(--line); border-radius: 18px; padding: 26px 18px 14px; position: relative; box-shadow: 0 6px 18px rgba(15,30,46,.06); }
+  .tab { position: absolute; top: -15px; left: 16px; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; border-radius: 999px; padding: 4px 16px 4px 4px; font-weight: 700; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .tab b { width: 24px; height: 24px; border-radius: 50%; background: var(--amber); color: var(--ink); display: grid; place-items: center; font-size: 13px; }
+  .card p { margin: 0 0 6px; font-size: 13.4px; line-height: 1.5; text-align: justify; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.4px; margin-bottom: 7px; line-height: 1.35; }
+  .list li i { color: var(--teal); font-size: 15px; margin-top: 1px; }
+  .list.x li i { color: #c0392b; }
+  .row2 { grid-template-columns: 1fr 1fr; }
+  .row3 { grid-template-columns: 1fr 1fr .78fr; }
+  .shot { border-radius: 14px; overflow: hidden; border: 2px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15,30,46,.14); }
+  .shot img { display: block; width: 100%; }
+
+  /* architecture + tech */
+  .arch-tech { grid-template-columns: 1.32fr 1fr; }
+  .arch img { width: 100%; display: block; border-radius: 8px; }
+  .tech { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); background: #fff; text-align: center; }
+  .tile .t { background: var(--teal); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 4px; }
+  .tile .b { padding: 8px 6px 9px; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .tile .b i { display: block; font-size: 25px; color: var(--teal); margin-bottom: 3px; }
+  .patterns { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { background: var(--soft); color: var(--teal-d); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; }
+  .pill.a { background: #fdf0db; color: #8a5a0f; }
+
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .tier { flex: 1; border: 2px solid var(--teal); border-radius: 12px; background: #f6faf9; padding: 9px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .tier h4 { margin: 0 0 2px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  .tier span { background: #fff; border: 1.5px solid #b9dad5; border-radius: 8px; padding: 5px 7px; font-size: 12.2px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .tier.dark { background: var(--ink); border-color: var(--ink); } .tier.dark h4 { color: var(--amber); } .tier.dark span { background: #18304a; border-color: #2c4c66; color: #fff; }
+  .tier.db { background: #fffaf1; border-color: #d48a1d; } .tier.db h4 { color: #8a5a0f; } .tier.db span { border-color: #f0d3a3; }
+  .arr { width: 46px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--teal-d); }
+  .arr i { font-size: 22px; } .arr small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .ph { margin-top: 12px; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; color: var(--teal-d); text-transform: uppercase; }
+  /* features / results */
+  .fr { grid-template-columns: 1.25fr .95fr 1fr; align-items: stretch; }
+  .feat { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .feat div { display: flex; gap: 10px; align-items: center; font-size: 13.4px; font-weight: 600; color: var(--ink); }
+  .feat i { width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--soft); color: var(--teal); display: grid; place-items: center; font-size: 15px; }
+  .res div { display: flex; gap: 10px; align-items: center; font-size: 13.4px; margin-bottom: 8px; font-weight: 600; color: var(--ink); }
+  .res i { width: 30px; height: 30px; flex: none; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .stat { background: var(--ink); color: #fff; border-radius: 12px; padding: 8px 10px; text-align: center; }
+  .stat b { display: block; font: 700 27px Georgia, serif; color: var(--amber); }
+  .stat span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+
+  /* device strip */
+  .devices { margin-top: 14px; display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+  .laptop { width: 500px; }
+  .laptop .scr { background: #0f1e2e; border-radius: 14px 14px 0 0; padding: 10px 10px 8px; }
+  .laptop .scr img { width: 100%; display: block; border-radius: 4px; }
+  .laptop .base { height: 16px; background: linear-gradient(#c9d3d6, #9fadb2); border-radius: 0 0 18px 18px; margin: 0 -26px; }
+  .phone { width: 132px; background: #0f1e2e; border-radius: 22px; padding: 8px 6px; box-shadow: 0 12px 24px rgba(15,30,46,.25); }
+  .phone img { width: 100%; height: 262px; object-fit: cover; object-position: top; display: block; border-radius: 15px; }
+  .cap { text-align: center; font-size: 11px; color: #5a6b77; margin-top: 6px; font-weight: 600; }
+
+  /* footer row */
+  .foot { grid-template-columns: 1fr 1.25fr 1fr; align-items: stretch; }
+  .team { font-size: 13px; line-height: 1.55; }
+  .team b { color: var(--teal-d); }
+  .qr { display: flex; gap: 12px; align-items: center; }
+  .qr img { width: 104px; height: 104px; border-radius: 8px; border: 2px solid var(--line); background: #fff; padding: 4px; }
+  .qr .lbl { font-weight: 800; color: var(--ink); font-size: 15px; letter-spacing: .04em; }
+  .qr .lbl small { display: block; font-weight: 600; color: var(--teal); font-size: 11.5px; word-break: break-all; letter-spacing: 0; margin-top: 3px; }
+  .ftr { margin-top: 14px; text-align: center; font-size: 11.5px; color: #5a6b77; letter-spacing: .05em; }
+</style></head>
+<body><div class="poster"><div class="z">
+
+  <header class="head">
+    <div class="inst"><div class="slot">{{LOGO_LEFT}}</div>{{FACULTY}}</div>
+    <div class="brand">
+      <div class="logo"><div class="mark">F<i class="bi bi-search"></i></div>
+        <div><h1>Faculty<span>Finder</span></h1><small>Online Faculty Staff Directory · Multi University</small></div></div>
+      <div class="tagline">A responsive web directory that brings the faculty of many universities into one searchable platform — browse, search and refine by name, department, course, expertise or interest, with no login required.</div>
+    </div>
+    <div class="inst"><div class="slot">{{LOGO_RIGHT}}</div>{{UNIVERSITY}}</div>
+  </header>
+
+  <section class="grid row2">
+    <div class="card"><div class="tab"><b>1</b>Abstract</div>
+      <p>FacultyFinder is a web-based staff directory for multiple universities. Students and visitors pick a university, browse its faculty and search by <b>Name, Department, Courses Taught, Area of Expertise</b> or <b>Professional Interest</b>, then open a full profile — all without an account.</p>
+      <p>Administrators manage universities, departments, courses and faculty records through a secure admin panel. The system is built with a layered <b>MVC</b> architecture and the Singleton and Repository design patterns.</p>
+    </div>
+    <div class="card"><div class="tab"><b>2</b>Introduction</div>
+      <p>Faculty information today is scattered across separate university websites, outdated PDFs and printed staff lists. A student looking for a supervisor in “Machine Learning” must visit every site one by one.</p>
+      <p>FacultyFinder centralises this data in one relational database and one interface, so finding the right lecturer — across any university — takes three steps or fewer, on any device.</p>
+    </div>
+  </section>
+
+  <section class="grid row3">
+    <div class="card"><div class="tab"><b>3</b>Problem Statement</div>
+      <ul class="list x">
+        <li><i class="bi bi-x-circle-fill"></i>Faculty data scattered across many university sites</li>
+        <li><i class="bi bi-x-circle-fill"></i>No way to search by expertise or course taught</li>
+        <li><i class="bi bi-x-circle-fill"></i>Printed and PDF staff lists quickly go out of date</li>
+        <li><i class="bi bi-x-circle-fill"></i>Students waste time finding supervisors</li>
+        <li><i class="bi bi-x-circle-fill"></i>Most portals are not mobile-friendly</li>
+      </ul>
+    </div>
+    <div class="card"><div class="tab"><b>4</b>Proposed Solution</div>
+      <ul class="list">
+        <li><i class="bi bi-check-circle-fill"></i>One central multi-university directory</li>
+        <li><i class="bi bi-check-circle-fill"></i>Search &amp; refine by 5 fields, combinable</li>
+        <li><i class="bi bi-check-circle-fill"></i>Public access — no registration needed</li>
+        <li><i class="bi bi-check-circle-fill"></i>Secure admin panel with full CRUD</li>
+        <li><i class="bi bi-check-circle-fill"></i>Responsive design for phone &amp; desktop</li>
+      </ul>
+    </div>
+    <div class="shot" style="align-self:center"><img src="../docs/screenshots/03-search-expertise.png" alt=""></div>
+  </section>
+
+  <section class="grid">
+    <div class="card"><div class="tab"><b>5</b>System Architecture — Layered MVC</div>
+      <div class="flow">
+        <div class="tier dark"><h4>Client</h4><span>Desktop browser</span><span>Mobile / tablet browser</span></div>
+        <div class="arr"><i class="bi bi-arrow-left-right"></i><small>HTTPS</small></div>
+        <div class="tier"><h4>View</h4><span>EJS templates</span><span>Bootstrap 5 + Icons</span><span>Responsive pages</span></div>
+        <div class="arr"><i class="bi bi-arrow-left-right"></i><small>render</small></div>
+        <div class="tier"><h4>Controller</h4><span>Routers · public / admin</span><span>requireAdmin login check</span><span>Directory · Auth · Admin controllers</span></div>
+        <div class="arr"><i class="bi bi-arrow-right"></i><small>calls</small></div>
+        <div class="tier"><h4>Model · Services</h4><span>Entities: University, Department, Faculty, Course</span><span>Search by 5 fields</span><span>Validators</span></div>
+        <div class="arr"><i class="bi bi-arrow-right"></i><small>calls</small></div>
+        <div class="tier"><h4>Repository</h4><span>Faculty · University</span><span>Course · Admin</span><span>parameterised SQL</span></div>
+        <div class="arr"><i class="bi bi-arrow-right"></i><small>SQL</small></div>
+        <div class="tier db"><h4>Data</h4><span><i class="bi bi-database-fill"></i> SQLite · Singleton connection</span><span><i class="bi bi-images"></i> photo uploads</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid fr">
+    <div class="card"><div class="tab"><b>6</b>Technology Stack</div>
+      <div class="tech">
+        <div class="tile"><div class="t">Front-end</div><div class="b"><i class="bi bi-bootstrap-fill"></i>HTML5 · Bootstrap 5 · EJS</div></div>
+        <div class="tile"><div class="t">Back-end</div><div class="b"><i class="bi bi-hdd-network"></i>Node.js · Express 5</div></div>
+        <div class="tile"><div class="t">Database</div><div class="b"><i class="bi bi-database-fill"></i>SQLite</div></div>
+        <div class="tile"><div class="t">Security</div><div class="b"><i class="bi bi-shield-lock-fill"></i>bcrypt · RBAC</div></div>
+        <div class="tile"><div class="t">Testing</div><div class="b"><i class="bi bi-clipboard2-check-fill"></i>node:test</div></div>
+        <div class="tile"><div class="t">Tools</div><div class="b"><i class="bi bi-github"></i>Git · Jira</div></div>
+      </div>
+      <div class="ph">Design patterns applied</div>
+      <div class="patterns">
+        <span class="pill">MVC</span><span class="pill">Layered</span><span class="pill a">Singleton</span><span class="pill a">Repository</span>
+      </div>
+    </div>
+    <div class="card"><div class="tab"><b>7</b>Key Features</div>
+      <div class="feat">
+        <div><i class="bi bi-bank"></i>Multi-university browsing</div>
+        <div><i class="bi bi-funnel"></i>Refine / Search By 5 fields</div>
+        <div><i class="bi bi-person-vcard"></i>Detailed faculty profiles</div>
+        <div><i class="bi bi-shield-lock"></i>Secure admin login</div>
+        <div><i class="bi bi-person-plus"></i>Add / update / delete faculty</div>
+        <div><i class="bi bi-diagram-3"></i>Universities, departments, courses</div>
+        <div><i class="bi bi-phone"></i>Responsive mobile &amp; desktop UI</div>
+      </div>
+    </div>
+    <div class="card"><div class="tab"><b>8</b>Results</div>
+      <div class="stats">
+        <div class="stat"><b>24/24</b><span>Tests passed</span></div>
+        <div class="stat"><b>6</b><span>Modules</span></div>
+        <div class="stat"><b>&lt;0.1s</b><span>Search time</span></div>
+        <div class="stat"><b>≤3</b><span>Steps to a profile</span></div>
+      </div>
+      <div class="res">
+        <div><i class="bi bi-lightning-charge-fill" style="background:#f2a93b"></i>Faster faculty lookup</div>
+        <div><i class="bi bi-search" style="background:#0d7d73"></i>Search across all universities</div>
+        <div><i class="bi bi-shield-check" style="background:#12384a"></i>SQL-injection safe, hashed passwords</div>
+        <div><i class="bi bi-arrow-repeat" style="background:#2f9e6e"></i>Admin changes appear instantly</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="devices">
+    <div><div class="laptop"><div class="scr"><img src="../docs/screenshots/01-home.png" alt=""></div><div class="base"></div></div><div class="cap">Home — desktop</div></div>
+    <div><div class="phone"><img src="../docs/screenshots/m01-home.png" alt=""></div><div class="cap">Home</div></div>
+    <div><div class="phone"><img src="../docs/screenshots/m02-list.png" alt=""></div><div class="cap">Search results</div></div>
+    <div><div class="phone"><img src="../docs/screenshots/m03-profile.png" alt=""></div><div class="cap">Faculty profile</div></div>
+    
+    <div><div class="phone"><img src="../docs/screenshots/m04-manage.png" alt=""></div><div class="cap">Manage faculty</div></div>
+  </section>
+
+  <section class="grid foot">
+    <div class="card"><div class="tab"><b>9</b>Future Work</div>
+      <ul class="list">
+        <li><i class="bi bi-arrow-right-circle-fill"></i>Faculty self-service profile editing</li>
+        <li><i class="bi bi-arrow-right-circle-fill"></i>Office hours &amp; appointment booking</li>
+        <li><i class="bi bi-arrow-right-circle-fill"></i>Arabic interface &amp; bilingual search</li>
+        <li><i class="bi bi-arrow-right-circle-fill"></i>Import staff lists from university portals</li>
+        <li><i class="bi bi-arrow-right-circle-fill"></i>AI recommendations for supervisors</li>
+      </ul>
+    </div>
+    <div class="card"><div class="tab"><b>10</b>Conclusion</div>
+      <p>FacultyFinder turns scattered staff pages into one fast, searchable and mobile-friendly directory. Its layered MVC design with the Repository and Singleton patterns keeps the code simple, while hashed passwords, role-based access and parameterised queries keep the data safe. All six modules are implemented and pass 24 test cases.</p>
+    </div>
+    <div class="card"><div class="tab"><b>★</b>Team</div>
+      {{QR}}
+      <div class="team">{{TEAM}}<br><b>Supervisor:</b> {{SUPERVISOR}}</div>
+    </div>
+  </section>
+</div></div></body></html>
